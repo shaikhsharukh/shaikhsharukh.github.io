@@ -1,0 +1,55 @@
+/* Baseline backdrop: pure CSS, so it is there with scripting off and wherever WebGPU is not. */
+.backdrop {
+  position: fixed; inset: -24vh -10vw; z-index: 0; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% 110%, rgba(46, 230, 214, 0.1), transparent 60%),
+    var(--bg);
+  transform: translate3d(0, calc(var(--scroll, 0) * -20vh), 0);
+  transition: opacity 1.2s ease;
+}
+.backdrop i {
+  position: absolute; left: 50%; top: 50%; width: 70vmax; height: 70vmax; margin: -35vmax;
+  border-radius: 50%; filter: blur(40px); opacity: 0.9;
+  translate: var(--x, 0) var(--y, 0); scale: var(--s, 1);
+  transition: translate 1.8s cubic-bezier(0.3, 0, 0.2, 1), scale 1.8s cubic-bezier(0.3, 0, 0.2, 1);
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.backdrop i:nth-child(1) { background: radial-gradient(circle, rgba(46, 230, 214, 0.2), transparent 62%); }
+.backdrop i:nth-child(2) { background: radial-gradient(circle, rgba(20, 120, 150, 0.26), transparent 60%); animation-duration: 34s; animation-delay: -9s; }
+.backdrop i:nth-child(3) { background: conic-gradient(from 120deg, rgba(46, 230, 214, 0.14), transparent 35%, rgba(30, 90, 140, 0.16) 60%, transparent 85%); animation-duration: 44s; animation-delay: -20s; }
+
+@keyframes drift {
+  from { transform: translate3d(-4vmax, -3vmax, 0) rotate(0deg); }
+  to { transform: translate3d(5vmax, 4vmax, 0) rotate(40deg); }
+}
+
+/* One arrangement per section, echoing the six scene states. */
+.bg-field i:nth-child(1) { --x: -28vw; --y: -22vh; } .bg-field i:nth-child(2) { --x: 30vw; --y: 18vh; } .bg-field i:nth-child(3) { --x: 4vw; --y: 34vh; --s: 0.8; }
+.bg-orbit i:nth-child(1) { --x: 26vw; --y: -6vh; --s: 0.85; } .bg-orbit i:nth-child(2) { --x: 30vw; --y: 6vh; --s: 1.15; } .bg-orbit i:nth-child(3) { --x: 24vw; --y: 0vh; --s: 0.6; }
+.bg-streams i:nth-child(1) { --x: -40vw; --y: -18vh; --s: 0.7; } .bg-streams i:nth-child(2) { --x: 0vw; --y: 2vh; --s: 0.7; } .bg-streams i:nth-child(3) { --x: 40vw; --y: 22vh; --s: 0.7; }
+.bg-grid i:nth-child(1) { --x: -30vw; --y: 26vh; --s: 0.9; } .bg-grid i:nth-child(2) { --x: 30vw; --y: -26vh; --s: 0.9; } .bg-grid i:nth-child(3) { --x: 0vw; --y: 0vh; --s: 1.2; }
+.bg-network i:nth-child(1) { --x: -34vw; --y: 0vh; --s: 0.6; } .bg-network i:nth-child(2) { --x: 34vw; --y: -12vh; --s: 0.6; } .bg-network i:nth-child(3) { --x: 6vw; --y: 20vh; --s: 0.75; }
+.bg-converge i:nth-child(1) { --x: -3vw; --y: 8vh; --s: 0.75; } .bg-converge i:nth-child(2) { --x: 3vw; --y: 12vh; --s: 0.6; } .bg-converge i:nth-child(3) { --x: 0vw; --y: 10vh; --s: 0.5; }
+
+#scene {
+  position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0; transition: opacity 1.4s ease;
+}
+html[data-scene="webgpu"] #scene { opacity: 1; }
+html[data-scene="webgpu"] .backdrop { opacity: 0.6; }
+
+/* Mid-ground: decorative, moves at its own rate between the backdrop and the content. */
+.accent { position: absolute; pointer-events: none; user-select: none; will-change: transform; }
+.accent-num {
+  /* Fully inside the page edge and above the heading line, so the whole numeral reads. */
+  top: 9vh; right: var(--gutter);
+  font: 600 clamp(5rem, 14vw, 11rem) / 0.8 var(--display); letter-spacing: -0.04em;
+  color: rgba(46, 230, 214, 0.05); -webkit-text-stroke: 1.5px rgba(46, 230, 214, 0.55);
+  transform: translate3d(0, calc(var(--p, 0) * 18vh), 0);
+}
+@media (max-width: 640px) { .accent-num { top: 7vh; font-size: 3.5rem; } } /* clear of the section label */
+.accent-rule {
+  left: var(--gutter); top: 0; width: 1px; height: 30vh;
+  background: linear-gradient(var(--accent), transparent);
+  opacity: 0.7; transform: translate3d(0, calc(var(--p, 0) * 28vh), 0);
+}
