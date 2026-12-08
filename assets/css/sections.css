@@ -90,6 +90,9 @@ main, .site-footer { position: relative; z-index: 2; }
 .when span { color: var(--muted); }
 .where { color: var(--muted); margin: 0.4rem 0 1rem; }
 .where span { color: var(--text); }
+.project { margin-top: 2.5rem; border-color: rgba(46, 230, 214, 0.35); }
+.project .actions { margin: 1rem 0; }
+.project .role-body .where { margin: 1rem 0 0; font-size: 0.85rem; }
 .lead { color: var(--text); font-size: 1.05em; max-width: 62ch; }
 .role-body .bullets { max-width: 68ch; }
 @media (min-width: 60rem) {
