@@ -88,6 +88,23 @@ fn goal(state: i32, i: u32, t: f32, a: f32) -> vec2f {
       let along = abs(fract(h3 * 3.0 + t * 0.11) * 2.0 - 1.0);
       return mix(na, nb, along);
     }
+    // blocks: three framed tiles, particles running around each outline, a few drifting inside
+    case 6 {
+      let tile = floor(h1 * 3.0);
+      let c = vec2f((tile - 1.0) * a * 0.62, 0.05 * sin(t * 0.3 + tile * 2.1));
+      let half = vec2f(a * 0.24, 0.5);
+      if (h3 < 0.22) {
+        return c + (vec2f(h2, hash(i * 5u + 11u)) * 2.0 - 1.0) * half * 0.9;
+      }
+      // walk the perimeter: s in [0,4) picks the edge, its fraction the place along it
+      let s = fract(h2 + t * 0.02) * 4.0;
+      let f = fract(s) * 2.0 - 1.0;
+      var q = vec2f(f, -1.0);
+      if (s >= 1.0) { q = vec2f(1.0, f); }
+      if (s >= 2.0) { q = vec2f(-f, 1.0); }
+      if (s >= 3.0) { q = vec2f(-1.0, -f); }
+      return c + q * half;
+    }
     // converge: everything gathers into a slowly turning disc
     default {
       let r = sqrt(h1) * 0.3 + step(0.8, h3) * 0.26;

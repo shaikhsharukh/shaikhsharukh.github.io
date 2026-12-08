@@ -28,6 +28,7 @@
 .bg-orbit i:nth-child(1) { --x: 26vw; --y: -6vh; --s: 0.85; } .bg-orbit i:nth-child(2) { --x: 30vw; --y: 6vh; --s: 1.15; } .bg-orbit i:nth-child(3) { --x: 24vw; --y: 0vh; --s: 0.6; }
 .bg-streams i:nth-child(1) { --x: -40vw; --y: -18vh; --s: 0.7; } .bg-streams i:nth-child(2) { --x: 0vw; --y: 2vh; --s: 0.7; } .bg-streams i:nth-child(3) { --x: 40vw; --y: 22vh; --s: 0.7; }
 .bg-grid i:nth-child(1) { --x: -30vw; --y: 26vh; --s: 0.9; } .bg-grid i:nth-child(2) { --x: 30vw; --y: -26vh; --s: 0.9; } .bg-grid i:nth-child(3) { --x: 0vw; --y: 0vh; --s: 1.2; }
+.bg-blocks i:nth-child(1) { --x: -32vw; --y: 4vh; --s: 0.55; } .bg-blocks i:nth-child(2) { --x: 0vw; --y: -4vh; --s: 0.55; } .bg-blocks i:nth-child(3) { --x: 32vw; --y: 4vh; --s: 0.55; }
 .bg-network i:nth-child(1) { --x: -34vw; --y: 0vh; --s: 0.6; } .bg-network i:nth-child(2) { --x: 34vw; --y: -12vh; --s: 0.6; } .bg-network i:nth-child(3) { --x: 6vw; --y: 20vh; --s: 0.75; }
 .bg-converge i:nth-child(1) { --x: -3vw; --y: 8vh; --s: 0.75; } .bg-converge i:nth-child(2) { --x: 3vw; --y: 12vh; --s: 0.6; } .bg-converge i:nth-child(3) { --x: 0vw; --y: 10vh; --s: 0.5; }
 
