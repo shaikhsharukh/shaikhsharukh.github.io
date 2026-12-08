@@ -94,8 +94,7 @@ main, .site-footer { position: relative; z-index: 2; }
 .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1rem; }
 .project { display: flex; flex-direction: column; border-color: rgba(46, 230, 214, 0.3); }
 .project .shot { display: block; margin: -0.5rem -0.5rem 1.2rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
-.project .shot img { display: block; width: 100%; height: auto; transition: transform 0.6s ease; }
-.project .shot:hover img { transform: scale(1.04); }
+.project .shot img, .project .shot video { display: block; width: 100%; height: auto; }
 .project .lead { margin: 0.8rem 0 1rem; }
 .project .where { margin: 1rem 0; font-size: 0.85rem; }
 .project .actions { margin-top: auto; }

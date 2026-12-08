@@ -56,6 +56,12 @@ if (!calm) {
   });
   root.classList.add('js');
 
+  // Project clips behave like GIFs, but only download and play while they are on screen.
+  const clips = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) isIntersecting ? target.play().catch(() => {}) : target.pause();
+  });
+  document.querySelectorAll('.project video').forEach((v) => clips.observe(v));
+
   const { startParallax, getScrollState } = await import('./parallax.js');
   startParallax(sections);
 
