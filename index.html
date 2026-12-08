@@ -222,13 +222,20 @@
     <div class="project-grid">
       <article id="project-book-by-the-view" class="panel project">
         <a class="shot" href="https://fullerton.sharukhtech.com/" target="_blank" rel="noopener noreferrer"><video src="assets/img/projects/book-by-the-view.mp4" poster="assets/img/projects/book-by-the-view.jpg" width="640" height="360" muted loop playsinline preload="none" aria-label="Book by the View: a 3D waterfront hotel at golden hour with the Marina Bay skyline behind it (sped-up tour, no sound)"></video></a>
-        <p class="when">Side project · 3D hotel booking concept</p>
-        <h3>Book by the View</h3>
-        <p class="lead">An interactive 3D concept for choosing a hotel room by what you actually see from its window. Orbit a Marina Bay waterfront hotel, fly through the balcony glass into any of 30 rooms, and look out at the skyline at noon, golden hour or night before pricing the stay.</p>
-        <ul class="bullets"><li>Entire scene is procedural: Three.js geometry, canvas textures and custom GLSL shaders, with no external models or images.</li><li>Each room&#39;s sightline is computed from its position and the camera direction, so the landmarks listed as in view are the ones on screen.</li><li>Itemised booking with service charge and tax, covered by unit tests.</li></ul>
-        <ul class="tech"><li>React</li><li>TypeScript</li><li>Three.js</li><li>GLSL</li><li>Vite</li><li>Vitest</li></ul>
-        <p class="where">Unofficial concept with mock rates and bookings; not affiliated with any hotel.</p>
-        <p class="actions"><a class="btn btn-primary" href="https://fullerton.sharukhtech.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="btn" href="https://github.com/shaikhsharukh/fullerton-bay-view" target="_blank" rel="noopener noreferrer">Source ↗</a></p>
+        <div class="project-body">
+          <p class="when">Side project · 3D hotel booking concept</p>
+          <h3>Book by the View</h3>
+          <p class="lead">An interactive 3D concept for choosing a hotel room by what you actually see from its window. Orbit a Marina Bay waterfront hotel, fly through the balcony glass into any of 30 rooms, and look out at the skyline at noon, golden hour or night before pricing the stay.</p>
+          <ul class="tech"><li>React</li><li>TypeScript</li><li>Three.js</li><li>GLSL</li><li>Vite</li><li>Vitest</li></ul>
+          <p class="actions"><a class="btn btn-primary" href="https://fullerton.sharukhtech.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="btn" href="https://github.com/shaikhsharukh/fullerton-bay-view" target="_blank" rel="noopener noreferrer">Source ↗</a></p>
+          <details class="case">
+            <summary><span>How it’s built</span></summary>
+            <div class="case-body">
+              <ul class="bullets"><li>Entire scene is procedural: Three.js geometry, canvas textures and custom GLSL shaders, with no external models or images.</li><li>Each room&#39;s sightline is computed from its position and the camera direction, so the landmarks listed as in view are the ones on screen.</li><li>Itemised booking with service charge and tax, covered by unit tests.</li></ul>
+              <p class="where">Unofficial concept with mock rates and bookings; not affiliated with any hotel.</p>
+            </div>
+          </details>
+        </div>
       </article>
     </div>
   </div>

@@ -90,14 +90,17 @@ main, .site-footer { position: relative; z-index: 2; }
 .when span { color: var(--muted); }
 .where { color: var(--muted); margin: 0.4rem 0 1rem; }
 .where span { color: var(--text); }
-/* auto-fill keeps card width steady: one project does not stretch across the page. */
-.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1rem; }
-.project { display: flex; flex-direction: column; border-color: rgba(46, 230, 214, 0.3); }
-.project .shot { display: block; margin: -0.5rem -0.5rem 1.2rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+/* One row per project: clip beside the essentials, buttons always in the first screenful. */
+.project-grid { display: grid; gap: 1rem; }
+.project { display: grid; gap: 1.25rem; align-items: start; border-color: rgba(46, 230, 214, 0.3); }
+.project .shot { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
 .project .shot img, .project .shot video { display: block; width: 100%; height: auto; }
-.project .lead { margin: 0.8rem 0 1rem; }
-.project .where { margin: 1rem 0; font-size: 0.85rem; }
-.project .actions { margin-top: auto; }
+.project .lead { margin: 0.6rem 0 1rem; font-size: 1rem; }
+.project .actions { margin: 1.1rem 0 0; }
+.project .case .where { margin: 0.75rem 0 0; font-size: 0.85rem; }
+@media (min-width: 56rem) {
+  .project { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem; }
+}
 .lead { color: var(--text); font-size: 1.05em; max-width: 62ch; }
 .role-body .bullets { max-width: 68ch; }
 @media (min-width: 60rem) {
